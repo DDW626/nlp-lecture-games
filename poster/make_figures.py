@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
-"""Downscale the in-game screenshots to print-ready figure files.
+"""Downscale the screenshots to print-ready figure files.
 
-Source images live in NLP期末/ (taken while playing the levels). They are 2.5k wide; a poster figure
-is 55 mm wide, so 1500 px is already ~690 dpi. Saved as JPEG at q88 to keep the PDF small.
+Level shots live in NLP期末/ (taken while playing the levels on a 2.5k display); the chapter frame
+comes from out/atlas/_shots/. A poster grid cell is 138 mm wide and the wide figure 279 mm, so
+1500 px is 276 dpi at the cell size. Saved as JPEG at q88 to keep the PDF small.
 
     python poster/make_figures.py
 """
@@ -23,13 +24,14 @@ MAP = {
     "BPE密信.png": "lvl_bpe.jpg",
     "语言信号（类音游）.png": "lvl_tower.jpg",
     "余弦相似度（向量防御）.png": "lvl_cosine.jpg",
+    os.path.join("..", "out", "atlas", "_shots", "rw_ch4_s02.png"): "fig_ch4.jpg",
 }
 
 
 def main():
     os.makedirs(FIG, exist_ok=True)
     for src, dst in MAP.items():
-        p = os.path.join(ROOT, src)
+        p = os.path.normpath(os.path.join(ROOT, src))
         if not os.path.exists(p):
             print("missing:", src)
             continue

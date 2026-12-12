@@ -26,7 +26,6 @@ self-contained.
 | 7 backgrounds | image model, prompted per scene | selection, crop of tool watermark, conversion to 1600×900 WebP |
 | 3 authored video clips (9 encodes) | video model | shot selection, two encodes each, integration into chapter 1 |
 | 11 music tracks | **no model** — procedural WebAudio synthesis written by hand | preset design (bpm, scale, patterns), loudness check |
-| 3D object | **no model** — hand-written procedural geometry, dependency-free renderer | shading, notch mechanic, progress API |
 
 ## Evaluation
 

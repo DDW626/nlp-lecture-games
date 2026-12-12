@@ -51,7 +51,6 @@ exp/
   quiz/quiz.md          the 10-item transfer quiz - released, never administered
 poster/         poster.pdf (A0) and its figures
 report/         report.pdf (A4) and its sources
-product/        3d-anchor.html - the core fragment (bonus artifact)
 docs/           generation standard (14 rules) and the AI-use statement
 data/           anchor_table.csv - the 12-row table, with the two refusals marked
 push.ps1        creates the repo and pushes it, using your own git identity

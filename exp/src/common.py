@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared paths and small helpers for the C15 experiment scaffold.
+"""Shared paths and small helpers for the experiment scaffold.
 
 Everything here is standard library only, so the whole `exp/` tree runs on a bare
 Python 3.9+ install with no network, except when a real model provider is used.
