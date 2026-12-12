@@ -1,0 +1,9 @@
+﻿__pycache__/
+exp/out/
+exp/out_stub/
+exp/ratings_sheet.csv
+exp/ratings_merged.csv
+exp/scores.csv
+exp/scores_stub.csv
+*.pyc
+.DS_Store

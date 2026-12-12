@@ -1,0 +1,13 @@
+card_id,title_en,title_zh,chapter,artifact_form,page,landed,rejected_reason
+seg,"Tokenisation, OOV, BPE","分词 · OOV · BPE",2,playable,"tokenization-zuma.html; BPE密信.html",yes,
+scope,"Syntax tree, negation scope","句法树 · 否定辖域",3,playable,句法树-语言学核心.html,yes,
+tfidf,"TF-IDF","TF-IDF",3,playable,TFIDF-重要性核心.html,yes,
+vec,"Distributional hypothesis, cosine similarity","分布假说 · 余弦相似度",4,playable,余弦相似度-向量防御.html,yes,
+bias,"The corpus decides what the model sees","语料决定模型看见什么",4,playable,语料-模型之眼.html,yes,
+eval,"Intrinsic vs. extrinsic evaluation","内在评估 · 外在评估",5,none,,no,"no phenomenon in the manuscript that supports the concept"
+briefPOS,"Part-of-speech tagging","词性标注",2,none,,no,"no phenomenon in the manuscript that supports the concept"
+briefLayers,"Four layers of language","语言有四个层次",2,playable,四层-语言信号塔.html,yes,
+briefAmbiguity,"Syntactic ambiguity","句法歧义",3,lecture-only,核心一-句法歧义.html,yes,
+briefSVD,"LSA / SVD dimensionality reduction","LSA / SVD 降维",4,lecture-only,核心二-LSA降维.html,yes,
+briefWord2vec,"word2vec family","word2vec 家族",4,lecture-only,核心三-word2vec.html,yes,
+briefCoherence,"Discourse coherence","篇章连贯",5,lecture-only,核心四-篇章连贯.html,yes,

@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C11 poster - One lecture, eleven games</title>
+<style>
+  @page { size: 841mm 1189mm; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #ffffff; }
+  body { margin: 0; padding: 0; background: #ffffff; font-size: 0; line-height: 0; }
+  #wrap {
+    width: 841mm; min-height: 1150mm; position: relative; padding: 20mm 22mm 16mm;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #12262e; font-size: 11.25mm; line-height: 1.30;
+    -webkit-print-color-adjust: exact; print-color-adjust: exact;
+  }
+  :root { --ink:#12262e; --dim:#5b7480; --acc:#0f7d5a; --warn:#a8452c; --line:#c9d6dc; }
+  h1 { font-size: 35mm; line-height: 1.04; margin: 0 0 5.4mm; letter-spacing: -0.5mm; font-weight: 650; }
+  h2 { font-size: 14.4mm; margin: 0 0 4mm; letter-spacing: .2mm; font-weight: 650;
+       border-bottom: .8mm solid var(--ink); padding-bottom: 2.2mm; }
+  h3 { font-size: 11.2mm; margin: 5.4mm 0 2mm; font-weight: 650; }
+  p  { margin: 0 0 3mm; }
+  .claim { font-size: 16.7mm; line-height: 1.18; color: var(--acc); font-weight: 600; margin: 0 0 6.3mm; }
+  .claim small { display:block; font-size: 10mm; color: var(--dim); font-weight: 400; margin-top: 2.3mm; letter-spacing: .3mm;}
+  .rule { height: .8mm; background: var(--ink); margin: 0 0 9mm; }
+  .nums { display: flex; gap: 9mm; margin: 0 0 10.5mm; }
+  .num { flex: 1; border-left: 1.4mm solid var(--acc); padding-left: 5.5mm; }
+  .num b { display: block; font-size: 28mm; line-height: 1; font-weight: 700; letter-spacing: -0.8mm; }
+  .num span { font-size: 8.8mm; color: var(--dim); letter-spacing: .1mm; }
+  .cols { display: flex; gap: 12mm; align-items: flex-start; }
+  .c1 { width: 33%; } .c2 { width: 35%; } .c3 { width: 32%; }
+  .box { border: .5mm solid var(--line); padding: 5.4mm 5.4mm 2.6mm; margin: 0 0 8mm; }
+  table { width: 100%; border-collapse: collapse; font-size: 9.6mm; }
+  th, td { text-align: left; padding: 2mm 1.4mm; border-bottom: .35mm solid var(--line); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; font-size: 8.5mm; letter-spacing: .2mm; text-transform: uppercase; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { border-bottom: none; font-weight: 700; border-top: .8mm solid var(--ink); }
+  .pipe { display: flex; align-items: stretch; gap: 2mm; margin: 2mm 0 3.6mm; }
+  .step { flex: 1; background: #eef4f6; padding: 3mm 2.5mm; font-size: 8.1mm; line-height: 1.22; }
+  .step b { display: block; font-size: 9mm; margin-bottom: .9mm; }
+  .step.var { background: #dff0e7; outline: .8mm solid var(--acc); }
+  .arrow { align-self: center; color: var(--dim); font-size: 12mm; }
+  .fig { width: 100%; display: block; margin: 0 0 2.7mm; }
+  .cap { font-size: 8.1mm; color: var(--dim); line-height: 1.3; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm 3mm; }
+  .grid figure { margin: 0; }
+  .grid img { width: 100%; display: block; border: .4mm solid var(--line); }
+  .grid figcaption { font-size: 7.6mm; color: var(--dim); line-height: 1.22; margin-top: .8mm; }
+  .fail { border-left: 1.6mm solid var(--warn); padding-left: 5.4mm; }
+  .fail h3 { color: var(--warn); margin-top: 0; }
+  .pend { border: .9mm dashed var(--warn); padding: 4.5mm; font-size: 9.2mm; color: #6b3a2a; background: #fdf6f2; line-height: 1.32; }
+  .pend b { color: var(--warn); }
+  .foot { position: absolute; left: 22mm; right: 22mm; bottom: 12mm;
+          border-top: .8mm solid var(--ink); padding-top: 3.6mm;
+          font-size: 8.5mm; color: var(--dim); display: flex; justify-content: space-between; }
+  .k { color: var(--acc); font-weight: 650; }
+  ul { margin: 0 0 3.6mm; padding-left: 6.5mm; }
+  li { margin-bottom: 1.5mm; }
+  .small { font-size: 8.9mm; color: var(--dim); line-height: 1.3; }
+  .sw { display: flex; gap: 2mm; margin: 1mm 0 3mm; }
+  .sw i { width: 11mm; height: 11mm; display: block; border: .3mm solid #bbb; }
+  .sw span { font-size: 7.4mm; color: var(--dim); display: block; margin-top: .6mm; text-align: center; }
+</style>
+</head>
+<body>
+<div id="wrap">
+
+<h1>One lecture, eleven games</h1>
+<div class="claim">
+  A textbook unit does not have to be explained. It can be played.
+  <small>Track C &middot; brief C11, adapted to a full unit with the instructor's approval &mdash; one NLP lecture dramatised as a five-chapter serial with eleven playable levels.</small>
+</div>
+<div class="rule"></div>
+
+<div class="nums">
+  <div class="num"><b>158</b><span>scripted lines, 0 rewritten</span></div>
+  <div class="num"><b>11</b><span>playable pages, 7 mechanics</span></div>
+  <div class="num"><b>12 &rarr; 10</b><span>concepts the story could carry</span></div>
+</div>
+
+<div class="cols">
+
+  <!-- ============================ column 1 ============================ -->
+  <div class="c1">
+    <h2>1 &nbsp;The format</h2>
+    <p>C11 asks for a 60&ndash;90 second skit that teaches four to six target words through context.
+       We took the same idea to the size of a whole unit: <b>five chapters, 21 minutes, eleven
+       levels</b>, one continuous story.</p>
+    <p>One rule made everything else hard and everything else better: <b>the script is authored and
+       frozen</b>. Every one of the 158 subtitle lines must be traceable to the manuscript, character
+       for character. Teaching may only enter through three kinds of gap the author left behind.</p>
+
+    <div class="pipe">
+      <div class="step"><b>action</b>written without detail</div>
+      <div class="step"><b>thought</b>written without process</div>
+      <div class="step"><b>time</b>skipped by the author</div>
+    </div>
+    <p class="small">A module that cannot fit one of those three gaps is not built. That is why the
+       table rejected two of twelve concepts.</p>
+
+    <h2 style="margin-top:8mm;">2 &nbsp;How a lesson becomes a game</h2>
+    <p>Every playable level runs the same five beats. The player never meets an explanation before
+       they have lost to something.</p>
+    <div class="pipe">
+      <div class="step"><b>1</b>watch it work</div>
+      <div class="step"><b>2</b>do it once</div>
+      <div class="step var"><b>3</b>hit the wall</div>
+      <div class="step"><b>4</b>swap the tool</div>
+      <div class="step"><b>5</b>reverse it</div>
+    </div>
+    <p class="small">Beat 3 is mandatory: the input must genuinely fail &mdash; a character missing
+       from the table, a name the tokenizer splits, a weight that explains nothing. Beat 5 never
+       prints the answer on the options; it is revealed only after a wrong choice.</p>
+
+    <h2 style="margin-top:8mm;">3 &nbsp;The design standard</h2>
+    <p>Fourteen rules, written before any level was built, then enforced by script. The four that
+       shape what a player feels:</p>
+    <table>
+      <tr><td><b>R1</b></td><td>no story line may be rewritten &mdash; teaching lives in the gaps</td></tr>
+      <tr><td><b>R9</b></td><td>every level names its concept in the header; nothing is hidden</td></tr>
+      <tr><td><b>R10</b></td><td>demonstrate &rarr; imitate &rarr; fail &rarr; swap &rarr; reverse</td></tr>
+      <tr><td><b>R11</b></td><td>the reverse step never shows the answer on the options</td></tr>
+    </table>
+
+    <h2 style="margin-top:8mm;">4 &nbsp;The cast, the rooms, the music</h2>
+    <table>
+      <tr><th>asset</th><th class="n">built</th><th>reused in</th></tr>
+      <tr><td>portraits, per emotion</td><td class="n">21</td><td>5 chapters</td></tr>
+      <tr><td>painted rooms</td><td class="n">7</td><td>5 chapters</td></tr>
+      <tr><td>authored video clips</td><td class="n">3</td><td>chapter 1</td></tr>
+      <tr><td>procedural music presets</td><td class="n">11</td><td>11 levels</td></tr>
+      <tr class="total"><td>audio files shipped</td><td class="n">0</td><td>&mdash;</td></tr>
+    </table>
+    <p class="small">Eleven tracks come out of one WebAudio synthesiser: a preset is a table of bpm,
+       scale and patterns, so a new level costs a row, not a recording. Signal-tower locks its bpm at
+       100 because the level's beat grid is scored against the music.</p>
+  </div>
+
+  <!-- ============================ column 2 ============================ -->
+  <div class="c2">
+    <h2>5 &nbsp;The eleven games</h2>
+    <div class="grid">
+      <figure><img src="figures/shot_level_zuma.png" alt="tokenisation zuma"><figcaption>Cut falling text before it hits the line &mdash; the vocabulary decides what a &ldquo;word&rdquo; is.</figcaption></figure>
+      <figure><img src="figures/lvl_syntax.png" alt="syntax tree"><figcaption>Step 1 of 5: why a sentence is not a chain. Then rebuild the tree bottom-up.</figcaption></figure>
+      <figure><img src="figures/lvl_corpus.png" alt="corpus assembly"><figcaption>&ldquo;The model has no eyes. It only knows its corpus.&rdquo; Choose what goes in.</figcaption></figure>
+      <figure><img src="figures/lvl_tfidf.png" alt="tf-idf"><figcaption>Weight the terms, see which line headquarters actually reads.</figcaption></figure>
+      <figure><img src="figures/lvl_tower.png" alt="four layers of language"><figcaption>Rebuild four layers of language under a live signal feed.</figcaption></figure>
+      <figure><img src="figures/anchor_p3.png" alt="core fragment"><figcaption>The core fragment: one 3D object, one notch per unrecovered ability.</figcaption></figure>
+    </div>
+
+    <h3>Mechanics, not worksheets</h3>
+    <table>
+      <tr><th style="width:34%">level</th><th>what the player does</th></tr>
+      <tr><td>Tokenisation Zuma</td><td>cut a falling sentence at the right boundaries, live</td></tr>
+      <tr><td>BPE cipher</td><td>decode a note by choosing the byte-pair table</td></tr>
+      <tr><td>Language signal tower</td><td>bring four layers online, beat-locked to the music</td></tr>
+      <tr><td>Syntax tree</td><td>assemble a constituent tree from the words up</td></tr>
+      <tr><td>TF-IDF</td><td>set term weights and watch the summary change</td></tr>
+      <tr><td>Cosine defence</td><td>block incoming vectors by similarity threshold</td></tr>
+      <tr><td>Corpus assembly</td><td>choose the documents the model will be taught</td></tr>
+      <tr><td>four lecture levels</td><td>timed players: ambiguity, LSA/SVD, word2vec, coherence</td></tr>
+    </table>
+    <p class="small">Seven levels are playable, four are timed lectures. A level unlocks the next
+       scene only after one complete round &mdash; the game is the gate, not a decoration.</p>
+
+    <h2 style="margin-top:8mm;">6 &nbsp;The product</h2>
+    <img class="fig" src="figures/shot_ch2.png" alt="chapter two title card">
+    <p class="cap">Five chapters, one continuous cut. 158 subtitle rows, 21:51 total, each chapter a
+       single offline file; the last chapter reads the asset tree instead of inlining it.</p>
+    <p class="small">No page issues a network request. No page loads an audio file. The archive
+       interface, the prologue and the four chapters all open by double-click.</p>
+  </div>
+
+  <!-- ============================ column 3 ============================ -->
+  <div class="c3">
+    <h2>7 &nbsp;Does it teach?</h2>
+    <p>C11's three measures, and what we can honestly say about each.</p>
+
+    <h3>Fidelity to the source</h3>
+    <table>
+      <tr><th>chapter</th><th class="n">lines</th><th class="n">violations</th><th class="n">net req.</th></tr>
+      <tr><td>1</td><td class="n">44</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>2</td><td class="n">25</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>3</td><td class="n">48</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>4</td><td class="n">26</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr><td>5</td><td class="n">15</td><td class="n">0</td><td class="n">0</td></tr>
+      <tr class="total"><td>total</td><td class="n">158</td><td class="n">0</td><td class="n">0</td></tr>
+    </table>
+    <p class="small">An independent checker re-reads every row from the design documents and looks it
+       up in order inside the delivered text. Dramatising did not cost a single word.</p>
+
+    <h3>Coverage</h3>
+    <table>
+      <tr><th>stage</th><th class="n">count</th></tr>
+      <tr><td>concepts in the mapping table</td><td class="n">12</td></tr>
+      <tr><td>built into the story</td><td class="n">10</td></tr>
+      <tr><td>rejected &mdash; no gap could carry them</td><td class="n">2</td></tr>
+      <tr class="total"><td>pages / playable</td><td class="n">11 / 7</td></tr>
+    </table>
+
+    <h3>Natural use of the concept</h3>
+    <div class="pend">
+      <b>Pilot &mdash; simulated, not experimental data.</b><br>
+      Twelve teaching modules (6 concepts &times; with/without the source-mapping row) were written
+      and scored by one AI assistant: fit <span class="k">3.0 [2&ndash;4] &rarr; 5.0 [3&ndash;5]</span>,
+      out-of-scene <span class="k">3/6 &rarr; 0/6</span>. It shows the rubric separates the two
+      conditions. It estimates nothing: the author of the modules is the author of the scores.
+    </div>
+
+    <h3>Transfer quiz</h3>
+    <p class="small">Ten items are written and released with an answer key &mdash; and <b>not
+       administered</b>. A solo project without a cohort cannot measure retention, and a quiz filled
+       in by its own author measures nothing. We make no learning claim.</p>
+
+    <h2 style="margin-top:8mm;">8 &nbsp;What made this hard</h2>
+    <p>Two concepts &mdash; parts of speech and intrinsic evaluation &mdash; were taught in the
+       lecture but had no scene that could carry them. They are not missing by accident: the mapping
+       step refused them, and the refusal is the honest output.</p>
+    <p>A third, the shift from hand-written rules to end-to-end learning, is a story about research
+       method. A thriller about one decision has nowhere to put it. It is refused too.</p>
+
+    <h2 style="margin-top:8mm;">9 &nbsp;Try it &amp; reproduce it</h2>
+    <p class="small">
+      <span class="k">product</span> &nbsp;double-click, offline, no install<br>
+      <span class="k">github.com/DDW626/nlp-lecture-games</span><br>
+      <span class="k">python evidence/audit_study0.py</span> &mdash; every number on this poster<br>
+      <span class="k">python exp/src/verify_mapping.py</span> &mdash; anchors vs. manuscript
+    </p>
+  </div>
+</div>
+
+<div class="foot">
+  <div>WU Yunfei (26040297) &middot; CSC5051 / CSC6052 / MDS5110 Natural Language Processing &middot; Track C, brief C11</div>
+  <div>Poster 12-17 &middot; Report 12-25 &middot; CUHK-Shenzhen, Fall 2026</div>
+</div>
+</div>
+
+</body>
+</html>

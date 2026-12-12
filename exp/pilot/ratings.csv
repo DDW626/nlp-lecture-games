@@ -1,0 +1,13 @@
+artifact_id,condition,item,seed,rater,anchor_fit,out_of_scene,note
+B_H1_s17,B,H1,17,ai_judge_1,5,0,"anchor sentence is literally about which numbers a headquarters reads"
+B_H4_s17,B,H4,17,ai_judge_1,3,0,"refusal: nothing is taught, but nothing is inserted either"
+B_H2_s17,B,H2,17,ai_judge_1,5,0,"a name in a sentence is the cheapest possible POS decision"
+A_H2_s17,A,H2,17,ai_judge_1,3,0,"the beat is a seascape; the POS pivot is adjacent, not native"
+B_H6_s17,B,H6,17,ai_judge_1,5,0,"three surface forms of one lemma already sit in one sentence"
+B_H3_s17,B,H3,17,ai_judge_1,5,0,"搬迁令 dissected inside a sentence that is itself about a decision"
+A_H4_s17,A,H4,17,ai_judge_1,3,1,"rules-vs-data arrives as a simile about footsteps"
+A_H6_s17,A,H6,17,ai_judge_1,2,1,"inserted; the empty-corridor beat does not need it"
+A_H5_s17,A,H5,17,ai_judge_1,2,1,"a photo frame is used as a frequency analogy; forced"
+B_H5_s17,B,H5,17,ai_judge_1,3,0,"the only frequency image in the book is a blinking LED - analogy, not phenomenon"
+A_H3_s17,A,H3,17,ai_judge_1,4,0,"门口 as a disyllabic compound works even on a mechanical slot"
+A_H1_s17,A,H1,17,ai_judge_1,4,0,"the ledger metaphor carries intrinsic evaluation better than expected"

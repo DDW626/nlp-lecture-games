@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Core Fragment — interactive 3D object (C15)</title>
+<style>
+  html,body{margin:0;height:100%;background:#05080b;overflow:hidden;
+    font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;color:#dfe8ec}
+  canvas{display:block;width:100%;height:100%;cursor:grab}
+  canvas.drag{cursor:grabbing}
+  #hud{position:fixed;left:24px;bottom:22px;font:12px/1.7 "Courier New",monospace;color:#4a6b78}
+  #hud b{color:#2fd08a;font-weight:400}
+  #title{position:fixed;left:24px;top:20px;letter-spacing:.22em;font-size:12px;color:#4a6b78}
+  #dots{position:fixed;right:24px;top:20px;display:flex;gap:8px}
+  .dot{width:9px;height:9px;border-radius:50%;border:1px solid #24363f;background:transparent}
+  .dot.on{background:#2fd08a;border-color:#2fd08a;box-shadow:0 0 8px #2fd08a}
+  #tip{position:fixed;left:0;right:0;bottom:64px;text-align:center;font-size:12px;color:#22303a;
+    letter-spacing:.16em}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="title">CORE FRAGMENT · 核心碎片</div>
+<div id="dots"></div>
+<div id="hud">progress <b id="pv">0</b>/6 &nbsp;·&nbsp; drag to rotate &nbsp;·&nbsp; ← → to fill</div>
+<div id="tip">每一章补回一段缺角</div>
+<script>
+(function () {
+  'use strict';
+
+  var cv = document.getElementById('c');
+  var ctx = cv.getContext('2d');
+  var pv = document.getElementById('pv');
+  var dots = document.getElementById('dots');
+
+  /* ---- geometry: hexagonal shard, 6 columns x 6 tiers ------------------ */
+  var COLS = 6, TIERS = 6, R = 1.0, HGT = 2.0;
+  var verts = [];                 // {x,y,z}
+  var quads = [];                 // {a,b,c,d,col,tier,kind}
+
+  function ring(y, r, rot) {
+    var out = [];
+    for (var i = 0; i < COLS; i++) {
+      var a = rot + i * Math.PI * 2 / COLS;
+      out.push(verts.push({ x: Math.cos(a) * r, y: y, z: Math.sin(a) * r }) - 1);
+    }
+    return out;
+  }
+
+  var rings = [];
+  for (var t = 0; t < TIERS; t++) {
+    var y = -HGT / 2 + HGT * t / TIERS;
+    var r = R * (1 - 0.10 * Math.abs(t - (TIERS - 1) / 2) / TIERS) * (1 + 0.04 * (t % 2));
+    rings.push(ring(y, r, t * 0.12));
+  }
+  var topC = verts.push({ x: 0, y: HGT / 2 + 0.26, z: 0 }) - 1;
+  var botC = verts.push({ x: 0, y: -HGT / 2 - 0.26, z: 0 }) - 1;
+
+  for (t = 0; t < TIERS; t++) {
+    var up = (t === TIERS - 1) ? null : rings[t + 1];
+    for (var c = 0; c < COLS; c++) {
+      var c2 = (c + 1) % COLS;
+      if (up) {
+        quads.push({ a: rings[t][c], b: rings[t][c2], c: up[c2], d: up[c], col: c, tier: t, kind: 'side' });
+      } else {
+        quads.push({ a: rings[t][c], b: rings[t][c2], c: topC, d: topC, col: c, tier: t, kind: 'cap' });
+      }
+    }
+  }
+  for (c = 0; c < COLS; c++) {
+    var c3 = (c + 1) % COLS;
+    quads.push({ a: rings[0][c3], b: rings[0][c], c: botC, d: botC, col: c, tier: -1, kind: 'cap' });
+  }
+
+  /* ---- state ---------------------------------------------------------- */
+  var progress = 0;               // 0..6
+  var rx = -0.24, ry = 0.6, vx = 0, vy = 0.0055;
+  var dragging = false, lx = 0, ly = 0, hovering = false, t0 = performance.now();
+  var MISSING_COL = 0;
+
+  for (var k = 0; k < TIERS; k++) {
+    var d = document.createElement('div');
+    d.className = 'dot';
+    dots.appendChild(d);
+  }
+  var dotEls = dots.children;
+
+  /* ---- projection ----------------------------------------------------- */
+  function rotate(p) {
+    var cy = Math.cos(ry), sy = Math.sin(ry);
+    var cx = Math.cos(rx), sx = Math.sin(rx);
+    var x = p.x * cy - p.z * sy;
+    var z = p.x * sy + p.z * cy;
+    var y = p.y * cx - z * sx;
+    z = p.y * sx + z * cx;
+    return { x: x, y: y, z: z };
+  }
+
+  function project(p, w, h) {
+    var r = rotate(p);
+    var d = 4.2;
+    var f = 2.35 * Math.min(w, h) / 2;
+    var s = f / (d - r.z);
+    return { x: w / 2 + r.x * s, y: h / 2 - r.y * s, z: r.z, s: s };
+  }
+
+  function normal3(a, b, c) {
+    var ux = b.x - a.x, uy = b.y - a.y, uz = b.z - a.z;
+    var vx2 = c.x - a.x, vy2 = c.y - a.y, vz2 = c.z - a.z;
+    var nx = uy * vz2 - uz * vy2, ny = uz * vx2 - ux * vz2, nz = ux * vy2 - uy * vx2;
+    var L = Math.sqrt(nx * nx + ny * ny + nz * nz) || 1;
+    return { x: nx / L, y: ny / L, z: nz / L };
+  }
+
+  var LIGHT = (function () {
+    var v = { x: -0.35, y: 0.72, z: 0.6 };
+    var L = Math.sqrt(v.x * v.x + v.y * v.y + v.z * v.z);
+    return { x: v.x / L, y: v.y / L, z: v.z / L };
+  }());
+
+  /* ---- draw ----------------------------------------------------------- */
+  function draw(now) {
+    var w = cv.width, h = cv.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (!dragging) { ry += vy; rx += vx; vx *= 0.985; vy = 0.00035 + 0.0052 * 0.999; }
+    rx = Math.max(-1.2, Math.min(1.2, rx));
+
+    var float = Math.sin((now - t0) / 1400) * 0.035;
+    var glowOn = hovering ? 1 : 0;
+
+    /* beams behind */
+    var cx0 = w / 2, cy0 = h / 2;
+    var grd = ctx.createRadialGradient(cx0, cy0, 10, cx0, cy0, Math.min(w, h) * 0.52);
+    grd.addColorStop(0, 'rgba(47,208,138,' + (0.05 + 0.05 * glowOn) + ')');
+    grd.addColorStop(1, 'rgba(5,8,11,0)');
+    ctx.fillStyle = grd;
+    ctx.fillRect(0, 0, w, h);
+
+    var missing = Math.max(0, TIERS - Math.floor(progress));
+    var list = [];
+    for (var i = 0; i < quads.length; i++) {
+      var q = quads[i];
+      var gone = (q.col === MISSING_COL && q.tier >= 0 && q.tier < missing);
+      if (gone) { continue; }
+      var a = verts[q.a], b = verts[q.b], c = verts[q.c], d = verts[q.d];
+      var rt = { x: q.col / COLS };
+      var pa = project({ x: a.x, y: a.y + float, z: a.z }, w, h);
+      var pb = project({ x: b.x, y: b.y + float, z: b.z }, w, h);
+      var pc = project({ x: c.x, y: c.y + float, z: c.z }, w, h);
+      var pd = project({ x: d.x, y: d.y + float, z: d.z }, w, h);
+      var n = normal3(rotate({ x: a.x, y: a.y, z: a.z }),
+                      rotate({ x: b.x, y: b.y, z: b.z }),
+                      rotate({ x: c.x, y: c.y, z: c.z }));
+      var lam = Math.max(0, n.x * LIGHT.x + n.y * LIGHT.y + n.z * LIGHT.z);
+      var fresh = (q.col === MISSING_COL && q.tier >= missing - 1 && progress > 0);
+      list.push({ pts: [pa, pb, pc, pd], z: (pa.z + pb.z + pc.z + pd.z) / 4, lam: lam, fresh: fresh, cap: q.kind === 'cap' });
+    }
+    list.sort(function (p, q) { return p.z - q.z; });
+
+    for (i = 0; i < list.length; i++) {
+      var it = list[i];
+      var l = it.lam;
+      var base = it.fresh ? [30, 84, 60] : [14 + 30 * l, 30 + 48 * l, 38 + 44 * l];
+      ctx.beginPath();
+      ctx.moveTo(it.pts[0].x, it.pts[0].y);
+      for (var j = 1; j < it.pts.length; j++) { ctx.lineTo(it.pts[j].x, it.pts[j].y); }
+      ctx.closePath();
+      ctx.fillStyle = 'rgb(' + (base[0] | 0) + ',' + (base[1] | 0) + ',' + (base[2] | 0) + ')';
+      ctx.fill();
+      ctx.lineWidth = it.fresh ? 1.4 : 0.8;
+      ctx.strokeStyle = it.fresh
+        ? 'rgba(47,208,138,' + (0.65 + 0.3 * glowOn) + ')'
+        : 'rgba(47,208,138,' + (0.16 + 0.28 * l) + ')';
+      ctx.stroke();
+    }
+
+    /* vertical light filaments */
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    for (var cI = 0; cI < COLS; cI++) {
+      ctx.beginPath();
+      for (var tI = 0; tI < TIERS; tI++) {
+        var vp = project({ x: verts[rings[tI][cI]].x * 0.28, y: verts[rings[tI][cI]].y + float,
+                           z: verts[rings[tI][cI]].z * 0.28 }, w, h);
+        if (tI === 0) { ctx.moveTo(vp.x, vp.y); } else { ctx.lineTo(vp.x, vp.y); }
+      }
+      ctx.strokeStyle = 'rgba(47,208,138,' + (0.10 + 0.18 * glowOn) + ')';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    /* progress dots */
+    for (var q2 = 0; q2 < dotEls.length; q2++) {
+      dotEls[q2].className = 'dot' + (q2 < Math.round(progress) ? ' on' : '');
+    }
+    pv.textContent = String(Math.round(progress));
+
+    requestAnimationFrame(draw);
+  }
+
+  /* ---- interaction ---------------------------------------------------- */
+  function pos(e) {
+    var r = cv.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  }
+  cv.addEventListener('pointerdown', function (e) {
+    dragging = true; cv.className = 'drag';
+    var p = pos(e); lx = p.x; ly = p.y;
+    if (cv.setPointerCapture) { cv.setPointerCapture(e.pointerId); }
+  });
+  cv.addEventListener('pointerup', function () { dragging = false; cv.className = ''; });
+  cv.addEventListener('pointerleave', function () { dragging = false; hovering = false; cv.className = ''; });
+  cv.addEventListener('pointermove', function (e) {
+    hovering = true;
+    var p = pos(e);
+    if (dragging) {
+      vy = (p.x - lx) * 0.0042;
+      rx += (p.y - ly) * 0.0042;
+      ry += vy;
+      lx = p.x; ly = p.y;
+    }
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { setProgress(Math.min(TIERS, progress + 1)); }
+    if (e.key === 'ArrowLeft') { setProgress(Math.max(0, progress - 1)); }
+  });
+
+  function setProgress(n) {
+    progress = Math.max(0, Math.min(TIERS, n));
+    pv.textContent = String(Math.round(progress));
+  }
+
+  function resize() {
+    var dpr = Math.min(2, window.devicePixelRatio || 1);
+    cv.width = Math.floor(cv.clientWidth * dpr);
+    cv.height = Math.floor(cv.clientHeight * dpr);
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  /* public API - chapters call Anchor.setProgress(k) as fragments are recovered */
+  window.Anchor = { setProgress: setProgress, getProgress: function () { return progress; } };
+
+  /* ?p=N freezes the fragment at N recovered segments - used for poster screenshots */
+  var qs = /[?&]p=(\d+)/.exec(window.location.search);
+  if (qs) { setProgress(parseInt(qs[1], 10)); }
+
+  requestAnimationFrame(draw);
+}());
+</script>
+</body>
+</html>

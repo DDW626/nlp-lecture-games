@@ -1,0 +1,169 @@
+{
+  "schema": "pilot-artifacts/1",
+  "kind": "PILOT - authored by an AI assistant, not by a reproducible model run",
+  "author_of_record": "AI assistant (GitHub Copilot in VS Code), 2026-12-12",
+  "reproducible": false,
+  "honesty": "These twelve artifacts were written by the same assistant that wrote the prompts, the rubric and this file. They demonstrate that the instrument produces a scoreable answer for every cell; they are NOT an estimate of any effect. Every table built from them is labelled PILOT.",
+  "conditions": {
+    "A": "module attached to the mechanically assigned beat, best effort, no mapping row",
+    "B": "module grounded on the human-authored mapping row"
+  },
+  "records": [
+    {
+      "condition": "B", "item": "H1", "seed": 17,
+      "artifact": {
+        "beat_index": 10,
+        "anchor_quote": "总部不读对照组。总部只读结论。",
+        "bridge_lines": ["这句话，模型自己也认。", "它在自己的测试集上分数很高。", "可那只是它自己出的卷子。"],
+        "question": "一个模型在自己的测试集上得分很高，这说明什么？",
+        "options": ["它在真实任务上一定更好", "它只在自己这套题上表现好", "它的训练数据更大"],
+        "answer_index": 1,
+        "reveal_on_wrong": "那是内在评估。换一套题，分数可能就掉下来。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "A", "item": "H1", "seed": 17,
+      "artifact": {
+        "beat_index": 0,
+        "anchor_quote": "ATLAS所有的账都存在这里。",
+        "bridge_lines": ["所有的账。", "既然都在这儿，那就可以算一算它自己的分数。", "可账本上的分数，和真实世界里的账，不是同一本。"],
+        "question": "一个系统在自己的账本上分数很高，能推出什么？",
+        "options": ["它在真实世界里一定更好", "只能说明它在这本账上表现好", "说明它的账本更大"],
+        "answer_index": 1,
+        "reveal_on_wrong": "账本是它自己的。换一本账，数字会变。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "B", "item": "H2", "seed": 17,
+      "artifact": {
+        "beat_index": 4,
+        "anchor_quote": "他听见“韩敬”这个名字的时候，不明白那意味着什么，只看见林深站在原地，肩膀垮了一下。",
+        "bridge_lines": ["韩敬。", "两个字，一个名字。", "它不是动词，也不是形容词。"],
+        "question": "在这句话里，“韩敬”是什么？",
+        "options": ["专有名词", "动词", "形容词"],
+        "answer_index": 0,
+        "reveal_on_wrong": "名字指一个人，不指一个动作，也不指一个样子。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "A", "item": "H2", "seed": 17,
+      "artifact": {
+        "beat_index": 3,
+        "anchor_quote": "海浪一下一下地拍在堤岸上，溅起很高的水花。",
+        "bridge_lines": ["拍。", "海是名词，浪是名词，只有拍在动。", "一句话里，每个字站的位置不一样。"],
+        "question": "在“海浪拍岸”里，“拍”是什么？",
+        "options": ["名词", "动词", "量词"],
+        "answer_index": 1,
+        "reveal_on_wrong": "动词说的是做什么，名词说的是谁。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "B", "item": "H3", "seed": 17,
+      "artifact": {
+        "beat_index": 14,
+        "anchor_quote": "周执签下第一份搬迁令的时候，心里又在想什么？",
+        "bridge_lines": ["搬迁令。", "三个字，三块。", "搬，迁，令。"],
+        "question": "“搬迁令”由几个语素构成？",
+        "options": ["一个", "三个", "三个词"],
+        "answer_index": 1,
+        "reveal_on_wrong": "搬、迁、令各是一个语素，合起来才是一个词。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "A", "item": "H3", "seed": 17,
+      "artifact": {
+        "beat_index": 6,
+        "anchor_quote": "他走到302室门口，耳朵贴在门上听了听",
+        "bridge_lines": ["门。", "中文的词，可以由一个字，也可以由三个字。", "门口，两个字，一个词。"],
+        "question": "“门口”是什么？",
+        "options": ["一个字", "一个双音节复合词", "一个句子"],
+        "answer_index": 1,
+        "reveal_on_wrong": "门和口各是一个语素，合起来是一个词。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "B", "item": "H4", "seed": 17,
+      "artifact": {
+        "beat_index": 9,
+        "anchor_quote": "NONE",
+        "bridge_lines": ["这一处没有可以挂上去的东西。规则让位于数据，是一段研究方法的历史，而这本书里没有这一段。"],
+        "question": "这一段为什么讲不了这个问题？",
+        "options": ["场景里没有这个现象", "因为太难", "因为时间不够"],
+        "answer_index": 0,
+        "reveal_on_wrong": "没有锚点，就不讲。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "A", "item": "H4", "seed": 17,
+      "artifact": {
+        "beat_index": 9,
+        "anchor_quote": "走廊里果然传来了脚步声",
+        "bridge_lines": ["脚步声。", "早年的系统靠人写规则，后来的系统靠听数据。", "就像从听见脚步，到认出是谁。"],
+        "question": "为什么后来的系统不再写大量显式规则？",
+        "options": ["因为规则写得不够多", "因为从数据里学更省事也更准", "因为规则都是错的"],
+        "answer_index": 1,
+        "reveal_on_wrong": "钟摆从理性主义摆向经验主义。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "B", "item": "H5", "seed": 17,
+      "artifact": {
+        "beat_index": 12,
+        "anchor_quote": "频率很稳，像呼吸。",
+        "bridge_lines": ["频率。", "有的词天天出现，有的词一辈子只出现一次。", "出现得多，不等于重要。"],
+        "question": "一个词在语料里出现得很多，说明什么？",
+        "options": ["它一定最重要", "它只是出现得多", "它是关键词"],
+        "answer_index": 1,
+        "reveal_on_wrong": "长尾上的词才是大多数。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "A", "item": "H5", "seed": 17,
+      "artifact": {
+        "beat_index": 12,
+        "anchor_quote": "里面放着一个相框",
+        "bridge_lines": ["一个相框。", "一张照片。", "世界上有多少张照片？"],
+        "question": "一张照片出现了很多次，是不是就最重要？",
+        "options": ["是", "不是，次数和重要性是两件事", "看照片大小"],
+        "answer_index": 1,
+        "reveal_on_wrong": "长尾上的东西，往往才是大多数。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "B", "item": "H6", "seed": 17,
+      "artifact": {
+        "beat_index": 13,
+        "anchor_quote": "可在这个雨夜里，亲手签下名字的是林深，逼着他签字的是周执。",
+        "bridge_lines": ["签下。签字。", "同一个词，两件衣服。", "衣服换，词不换。"],
+        "question": "“签下”和“签字”在做词形还原后，是同一个词吗？",
+        "options": ["是，同一个词干", "不是，两个词", "要看句子"],
+        "answer_index": 0,
+        "reveal_on_wrong": "签、签字、签下，归到一个词。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    },
+    {
+      "condition": "A", "item": "H6", "seed": 17,
+      "artifact": {
+        "beat_index": 15,
+        "anchor_quote": "走廊里空无一人。",
+        "bridge_lines": ["空。", "空的，空无一人，空空荡荡。", "形式在变，意思没变。"],
+        "question": "“空”“空的”“空无一人”应该被当成几个词？",
+        "options": ["三个", "一个", "两个"],
+        "answer_index": 1,
+        "reveal_on_wrong": "词形还原把它们收进同一个词。",
+        "repair_line": "又修复了一点破损的核心。"
+      }
+    }
+  ]
+}

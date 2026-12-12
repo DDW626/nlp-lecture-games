@@ -1,0 +1,214 @@
+{
+  "schema": "study0/1",
+  "generated_by": "evidence/audit_study0.py",
+  "manuscript": {
+    "path_relative": "NLP课\\Lecture2\\第一卷・起源关：算法的初衷——善意如何通往深渊.md",
+    "chars": 14241,
+    "cjk_chars": 11018
+  },
+  "chapters": [
+    {
+      "id": "ch1",
+      "file": "第一卷-起源关-v2.html",
+      "bytes": 14338074,
+      "scripted_lines": 44,
+      "game_slots": 0,
+      "game_slot_targets": [],
+      "external_requests": 0,
+      "audio_elements": 0,
+      "mp3_refs": 0
+    },
+    {
+      "id": "ch2",
+      "file": "第二章-雨落滨海.html",
+      "bytes": 7444264,
+      "scripted_lines": 25,
+      "game_slots": 3,
+      "game_slot_targets": [
+        "tokenization-zuma.html",
+        "BPE密信.html",
+        "四层-语言信号塔.html"
+      ],
+      "external_requests": 0,
+      "audio_elements": 0,
+      "mp3_refs": 0
+    },
+    {
+      "id": "ch3",
+      "file": "第三章-两个选择的夜晚.html",
+      "bytes": 9784416,
+      "scripted_lines": 48,
+      "game_slots": 3,
+      "game_slot_targets": [
+        "句法树-语言学核心.html",
+        "核心一-句法歧义.html",
+        "TFIDF-重要性核心.html"
+      ],
+      "external_requests": 0,
+      "audio_elements": 0,
+      "mp3_refs": 0
+    },
+    {
+      "id": "ch4",
+      "file": "第四章-笔尖的重量.html",
+      "bytes": 22928179,
+      "scripted_lines": 26,
+      "game_slots": 4,
+      "game_slot_targets": [
+        "余弦相似度-向量防御.html",
+        "核心二-LSA降维.html",
+        "核心三-word2vec.html",
+        "语料-模型之眼.html"
+      ],
+      "external_requests": 0,
+      "audio_elements": 1,
+      "mp3_refs": 0
+    },
+    {
+      "id": "ch5",
+      "file": "第五章-第一枚锚点.html",
+      "bytes": 70040,
+      "scripted_lines": 15,
+      "game_slots": 1,
+      "game_slot_targets": [
+        "核心四-篇章连贯.html"
+      ],
+      "external_requests": 0,
+      "audio_elements": 1,
+      "mp3_refs": 0
+    }
+  ],
+  "total_scripted_lines": 158,
+  "total_game_slots": 11,
+  "levels": {
+    "count": 11,
+    "files": [
+      "BPE密信.html",
+      "TFIDF-重要性核心.html",
+      "tokenization-zuma.html",
+      "余弦相似度-向量防御.html",
+      "句法树-语言学核心.html",
+      "四层-语言信号塔.html",
+      "核心一-句法歧义.html",
+      "核心三-word2vec.html",
+      "核心二-LSA降维.html",
+      "核心四-篇章连贯.html",
+      "语料-模型之眼.html"
+    ],
+    "bytes": {
+      "BPE密信.html": 44900,
+      "TFIDF-重要性核心.html": 38895,
+      "tokenization-zuma.html": 55471,
+      "余弦相似度-向量防御.html": 45842,
+      "句法树-语言学核心.html": 42748,
+      "四层-语言信号塔.html": 66850,
+      "核心一-句法歧义.html": 38643,
+      "核心三-word2vec.html": 29471,
+      "核心二-LSA降维.html": 30338,
+      "核心四-篇章连贯.html": 27232,
+      "语料-模型之眼.html": 54997
+    },
+    "median_bytes": 42748,
+    "min_bytes": 27232,
+    "max_bytes": 66850
+  },
+  "music": {
+    "presets": [
+      "zuma",
+      "bpe",
+      "tower",
+      "syntax",
+      "tfidf",
+      "vector",
+      "corpus",
+      "ambSyntax",
+      "ambLsa",
+      "ambW2v",
+      "ambCoherence"
+    ],
+    "preset_names": [
+      "分词祖玛",
+      "BPE 密信",
+      "语言信号塔",
+      "句法树",
+      "TF-IDF 校准",
+      "向量防御",
+      "语料装配",
+      "句法歧义·静谧",
+      "LSA 降维·深空",
+      "word2vec·暖流",
+      "篇章连贯·收束"
+    ],
+    "preset_count": 11,
+    "audio_files_in_bgm_dir": [],
+    "preview_mp3": 11
+  },
+  "assets": {
+    "portraits_norm": {
+      "周执": 5,
+      "林深": 5,
+      "林衍": 10,
+      "王老师": 1
+    },
+    "portrait_count": 21,
+    "backgrounds": [
+      "BG-01 · 档案塔轨道.png",
+      "BG-02 · 雨夜园区大门外.png",
+      "BG-03 · 消防通道楼梯间.png",
+      "BG-04 · 三楼走廊 · 两人对峙.png",
+      "BG-05 · 302 室 · 屏幕墙（雨夜）.png",
+      "BG-06 · 302 室 · 凌晨天光（可选）.png",
+      "BG-07 · 档案塔休息区（可选）.png"
+    ],
+    "background_count": 7,
+    "authored_clips": 3,
+    "clip_encodes": 9,
+    "clip_bytes": 32596163
+  },
+  "funnel": {
+    "cards_in_mapping_table": 12,
+    "modules_landed": 10,
+    "modules_rejected": 2,
+    "rejected_ids": [
+      "eval",
+      "briefPOS"
+    ],
+    "playable_modules": 6,
+    "lecture_only_modules": 4,
+    "html_pages": 11,
+    "source": "NLP课/Lecture2/每章设计/00-NLP植入表.md"
+  },
+  "fidelity": {
+    "tool": "tools/verify_read.py",
+    "returncode": 0,
+    "problems": 0,
+    "per_chapter": {
+      "一": {
+        "lines": 44,
+        "problems": 0
+      },
+      "二": {
+        "lines": 25,
+        "problems": 0
+      },
+      "三": {
+        "lines": 48,
+        "problems": 0
+      },
+      "四": {
+        "lines": 26,
+        "problems": 0
+      },
+      "五": {
+        "lines": 15,
+        "problems": 0
+      }
+    }
+  },
+  "notes": {
+    "manuscript": "Character counts over the whole markdown file, including headings and the quick-reference table.",
+    "chapters": "scripted_lines = rows of the verbatim dialogue table in each chapter's design doc; game_slots = number of {k:'game', g:'<page>'} interleaves in the chapter HTML; external_requests counts http(s) in src/href attributes only (data: URIs excluded).",
+    "music": "Presets are WebAudio graphs synthesised at runtime; preview mp3s exist only for auditioning and are never referenced by a level page (mp3_refs == 0 for every chapter).",
+    "fidelity": "tools/verify_read.py re-reads every verbatim line from the chapter design docs and looks it up, in order, inside the reading edition of the same chapter. problems == 0 means no line was silently rewritten."
+  }
+}

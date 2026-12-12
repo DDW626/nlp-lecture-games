@@ -1,0 +1,91 @@
+{
+  "kind": "PILOT - authored by an AI assistant, not by a reproducible model run",
+  "reproducible": false,
+  "n": 12,
+  "rows": [
+    {
+      "artifact_id": "B_H1_s17",
+      "condition": "B",
+      "item": "H1",
+      "neutral_id": "P9CCE95",
+      "errors": []
+    },
+    {
+      "artifact_id": "A_H1_s17",
+      "condition": "A",
+      "item": "H1",
+      "neutral_id": "PD9D26B",
+      "errors": []
+    },
+    {
+      "artifact_id": "B_H2_s17",
+      "condition": "B",
+      "item": "H2",
+      "neutral_id": "PF3D780",
+      "errors": []
+    },
+    {
+      "artifact_id": "A_H2_s17",
+      "condition": "A",
+      "item": "H2",
+      "neutral_id": "P9F6FC6",
+      "errors": []
+    },
+    {
+      "artifact_id": "B_H3_s17",
+      "condition": "B",
+      "item": "H3",
+      "neutral_id": "PF29063",
+      "errors": []
+    },
+    {
+      "artifact_id": "A_H3_s17",
+      "condition": "A",
+      "item": "H3",
+      "neutral_id": "P2D00F2",
+      "errors": []
+    },
+    {
+      "artifact_id": "B_H4_s17",
+      "condition": "B",
+      "item": "H4",
+      "neutral_id": "PAE1156",
+      "errors": []
+    },
+    {
+      "artifact_id": "A_H4_s17",
+      "condition": "A",
+      "item": "H4",
+      "neutral_id": "P2757E6",
+      "errors": []
+    },
+    {
+      "artifact_id": "B_H5_s17",
+      "condition": "B",
+      "item": "H5",
+      "neutral_id": "P7C9D8D",
+      "errors": []
+    },
+    {
+      "artifact_id": "A_H5_s17",
+      "condition": "A",
+      "item": "H5",
+      "neutral_id": "P47D201",
+      "errors": []
+    },
+    {
+      "artifact_id": "B_H6_s17",
+      "condition": "B",
+      "item": "H6",
+      "neutral_id": "PCA28CA",
+      "errors": []
+    },
+    {
+      "artifact_id": "A_H6_s17",
+      "condition": "A",
+      "item": "H6",
+      "neutral_id": "P2B5EE1",
+      "errors": []
+    }
+  ]
+}

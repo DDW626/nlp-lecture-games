@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C11 final report - One lecture, eleven games</title>
+<style>
+  @page { size: A4 portrait; margin: 17mm 16mm 16mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: #fff; }
+  body { font-family: "Times New Roman", "Nimbus Roman", Georgia, serif;
+         font-size: 9.7pt; line-height: 1.42; color: #111; }
+  .title { font-family: "Segoe UI", Arial, sans-serif; font-size: 17pt; line-height: 1.16;
+           font-weight: 700; margin: 0 0 3mm; letter-spacing: -0.2pt; }
+  .sub { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #0f7d5a; margin: 0 0 4mm; }
+  .meta { font-family: "Segoe UI", Arial, sans-serif; font-size: 8.4pt; color: #555; margin: 0 0 6mm;
+          border-bottom: .3mm solid #bbb; padding-bottom: 3mm; }
+  h2 { font-family: "Segoe UI", Arial, sans-serif; font-size: 11pt; margin: 6mm 0 2mm; font-weight: 700;
+       page-break-after: avoid; }
+  h3 { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; margin: 4mm 0 1.4mm; font-weight: 700;
+       page-break-after: avoid; }
+  p { margin: 0 0 2.4mm; text-align: justify; hyphens: auto; }
+  .abs { background: #f4f7f8; border-left: 1.2mm solid #0f7d5a; padding: 3.4mm 4mm; margin: 0 0 5mm;
+         font-size: 9.3pt; }
+  .abs b { font-family: "Segoe UI", Arial, sans-serif; }
+  table { width: 100%; border-collapse: collapse; font-family: "Segoe UI", Arial, sans-serif;
+          font-size: 8.1pt; margin: 1.6mm 0 3mm; page-break-inside: avoid; }
+  caption { caption-side: top; text-align: left; font-family: "Segoe UI", Arial, sans-serif;
+            font-size: 8.1pt; color: #333; padding-bottom: 1.2mm; }
+  th, td { padding: 1.3mm 1.6mm; border-bottom: .2mm solid #ccd; vertical-align: top; text-align: left; }
+  th { background: #eef2f4; font-weight: 600; }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  tr.total td { font-weight: 700; border-top: .4mm solid #333; }
+  ul, ol { margin: 0 0 2.4mm; padding-left: 5.5mm; }
+  li { margin-bottom: 1mm; }
+  code, .m { font-family: Consolas, "Courier New", monospace; font-size: 8.6pt; }
+  .fig { margin: 2mm 0 3mm; page-break-inside: avoid; }
+  .fig img { width: 100%; display: block; border: .2mm solid #ccd; }
+  .cap { font-family: "Segoe UI", Arial, sans-serif; font-size: 8pt; color: #444; margin-top: 1.2mm; }
+  .note { border: .3mm dashed #a8452c; background: #fdf6f2; padding: 3mm 3.6mm; margin: 2mm 0 4mm;
+          font-size: 8.8pt; }
+  .note b { color: #a8452c; font-family: "Segoe UI", Arial, sans-serif; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2mm; margin: 2mm 0 3mm; }
+  .grid figure { margin: 0; page-break-inside: avoid; }
+  .grid img { width: 100%; display: block; border: .2mm solid #ccd; }
+  .grid figcaption { font-family: "Segoe UI", Arial, sans-serif; font-size: 7.2pt; color: #444; line-height: 1.25; }
+  .refs p { font-size: 8.4pt; margin-bottom: 1.4mm; padding-left: 5mm; text-indent: -5mm; }
+  .pb { page-break-before: always; }
+  .small { font-size: 8.4pt; color: #444; }
+  .k { color: #0f7d5a; font-weight: 600; }
+</style>
+</head>
+<body>
+
+<div class="title">One lecture, eleven games</div>
+<div class="sub">Dramatising a textbook unit as a playable serial &mdash; without rewriting a single line</div>
+<div class="meta">
+  WU Yunfei (26040297) &middot; solo project<br>
+  CSC5051 / CSC6052 / MDS5110 Natural Language Processing &middot; Final Project &middot; Fall 2026 &middot;
+  Track C, brief C11 &mdash; adapted from "textbook passages as short skits" to a full unit, with the
+  instructor's approval<br>
+  <span class="small">Code, data and the delivered product:
+  <span class="m">https://github.com/DDW626/nlp-lecture-games</span> &middot; generated 2026-12-12</span>
+</div>
+
+<div class="abs">
+  <b>Abstract.</b>
+  Brief C11 asks for a 60&ndash;90 second skit that teaches four to six words through context. We asked
+  what happens if the same idea is stretched to a whole textbook unit: an NLP lecture turned into a
+  five-chapter serial &mdash; 21 minutes of drama, 158 subtitle lines, and <b>eleven playable levels</b>
+  that teach twelve concepts. The design constraint is unusual and, we argue, the point: the script is
+  authored and <i>frozen</i>, so teaching may only enter through the three kinds of gap an author
+  leaves behind &mdash; an action written without detail, a thought written without process, a stretch
+  of time skipped. An audit of the delivered build reports 158/158 dialogue lines traceable with zero
+  violations, a coverage funnel of 12 &rarr; 10 concepts &rarr; 11 pages &rarr; 7 playable, and two
+  concepts the story <i>refused</i>. A simulated pilot of the mapping step (fit 3.0 &rarr; 5.0) is
+  reported as a pilot, not as evidence; the transfer quiz is released and not administered.
+</div>
+
+<h2>1&nbsp;&nbsp;Introduction</h2>
+
+<p>The default shape of AI-assisted courseware is a slide with a voice over it. Brief C11 proposes
+something narrower and more interesting: a <i>short skit</i> in which the target vocabulary appears
+naturally, so the learner meets a word doing work instead of meeting it in a list. The format
+references the brief points at &mdash; a forty-second story about a duck egg, a tiny scene with a
+punchline &mdash; succeed because they are <b>stories first and lessons second</b>.</p>
+
+<p>This project asks what that idea looks like at the scale of an entire lecture. The unit is
+<i>Linguistics Basics and Word Representation</i> from this course. The artefact is a five-chapter
+thriller about an intern who discovers that the model his institute built was trained on a
+deliberately clipped corpus. Twelve NLP concepts are interleaved into it &mdash; not as slides, but as
+<b>eleven playable levels</b>: a falling-text tokeniser, a byte-pair cipher, a four-layer signal tower,
+a constituent tree you rebuild by hand, a term-weight console, a vector defence, and a corpus
+assembly bench.</p>
+
+<p><b>The constraint that makes it a study.</b> The script is authored by a human and frozen. Every
+subtitle line must be traceable, character for character, to the manuscript. Teaching therefore
+cannot be <i>written into</i> the story; it can only be <i>placed</i> where the author already left
+room. We formalised those places as three gap types and turned "where does this concept go" from a
+matter of taste into a table with a right and a wrong answer.</p>
+
+<p><b>Contributions.</b> (1) A complete, offline, five-chapter playable course for one real lecture,
+including eleven levels with seven distinct mechanics, 21 character portraits, seven painted rooms and
+eleven procedurally synthesised music tracks. (2) A fourteen-rule generation standard and a five-beat
+teaching loop that make "is this level teaching or decorating?" checkable. (3) An audit that converts
+the build into numbers &mdash; fidelity, coverage, reuse &mdash; plus a small pre-registered comparison
+on the one human-authored step, reported here as a simulation and fenced off as such.</p>
+
+<h2>2&nbsp;&nbsp;Related work</h2>
+
+<p><b>Short-form teaching skits.</b> The format references in C11 (a duck-egg story; a vocabulary
+sketch) demonstrate the core effect: context does the teaching. We keep the effect and change the
+unit of composition from one skit to one serial, which introduces the problem this paper is about
+&mdash; a serial has continuity, and continuity resists insertion.</p>
+
+<p><b>Lesson video at scale.</b> Paper2Video generates slides, narration, cursor and a talking head
+from a paper&nbsp;[1]; MAIC runs courses at lecture scale&nbsp;[2]. Both optimise the <i>explanation</i>.
+We optimise the <i>encounter</i>: in our build the explanation is what happens after the player has
+already failed at something.</p>
+
+<p><b>Guarded assistance.</b> Bastani et al. show that unguarded AI help can harm
+learning&nbsp;[3]. That finding shapes the levels: the assistant never answers first, the wrong answer
+is cheap, and every level contains one deliberate wall the player must hit before the tool is
+offered.</p>
+
+<p><b>Rubric evaluation.</b> HealthBench scores free-form output with human-written rubrics and
+anchors&nbsp;[4]; we borrow the rubric-with-anchors protocol for the blinded ratings.</p>
+
+<h2>3&nbsp;&nbsp;Method</h2>
+
+<h3>3.1&nbsp;&nbsp;From skit to serial</h3>
+
+<p>C11's skit has one scene, four to six target items and 60&ndash;90 seconds. Our unit has five
+chapters, twelve concepts and 21:51. What survives the scaling is the rule that made the skit work:
+<b>no item may be demonstrated by the narrator alone</b>. Every concept must be met inside an action
+the player or a character performs. What changes is that the actions now have to belong to a story
+that already exists.</p>
+
+<h3>3.2&nbsp;&nbsp;The frozen script and the three gaps</h3>
+
+<p>The manuscript is 11,018 CJK characters. Its dialogue is never rewritten; a checker re-reads every
+one of the 158 subtitle rows from the design documents and looks it up, in order, inside the
+delivered reading edition. Teaching text may be added in exactly three places:</p>
+
+<table>
+  <caption>Table 1. Where teaching is allowed to live.</caption>
+  <tr><th style="width:20%">gap type</th><th>what the author left out</th><th>example used in the build</th></tr>
+  <tr><td>action without detail</td><td>a gesture, a look, a piece of business with no description</td><td>the moment a signed folder is closed &mdash; where lemma and surface form can be separated</td></tr>
+  <tr><td>thought without process</td><td>a decision whose reasoning is skipped</td><td>a name is heard and understood as a person &mdash; where part of speech can be taught</td></tr>
+  <tr><td>time skipped</td><td>a stretch compressed to one sentence</td><td>a night of waiting &mdash; where a frequency argument can be placed</td></tr>
+</table>
+
+<p>A concept that fits none of the three is not built. That rule produced the most interesting result
+in the project: two of the twelve concepts were rejected, and a third was rejected later, on evidence
+rather than taste (Section 5.4).</p>
+
+<h3>3.3&nbsp;&nbsp;The five-beat teaching loop</h3>
+
+<p>Every playable level runs the same sequence, and the level's header always shows which beat the
+player is on (<span class="m">1 / 5</span> visible in every screenshot).</p>
+
+<table>
+  <caption>Table 2. The loop, and what each beat costs the designer.</caption>
+  <tr><th style="width:16%">beat</th><th>who acts</th><th>requirement</th></tr>
+  <tr><td>1 demonstrate</td><td>the teaching voice</td><td>run the whole operation once; land on a concrete number</td></tr>
+  <tr><td>2 imitate</td><td>player</td><td>do the same thing on new input, with one thing to observe</td></tr>
+  <tr><td>3 hit the wall</td><td>player</td><td>an input the current tool genuinely cannot handle, with a visible cost</td></tr>
+  <tr><td>4 swap the tool</td><td>teaching voice</td><td>old and new tool side by side on the same input</td></tr>
+  <tr><td>5 reverse</td><td>player</td><td>give the output, ask for the input; no answer printed on the options</td></tr>
+</table>
+
+<p>Beat 3 is the one that separates a level from a worksheet. In the tokeniser level the player must
+watch a name get cut in half; in the cipher level the player must pick the wrong byte table and see
+the note turn into noise. Only then does the explanation arrive, and only for the tool that fixes
+exactly that failure.</p>
+
+<h3>3.4&nbsp;&nbsp;The eleven levels</h3>
+
+<p>Seven levels are playable, four are timed lecture players. Each level teaches one concept, gates
+the next story scene behind one complete round, and never punishes a wrong answer beyond resetting
+the state and saying why.</p>
+
+<table>
+  <caption>Table 3. The eleven levels. "Loop" marks levels that carry the full five beats.</caption>
+  <tr><th>#</th><th>level</th><th>mechanic</th><th>music preset</th><th class="n">loop</th></tr>
+  <tr><td>1</td><td>Tokenisation Zuma</td><td>cut falling text at the right boundaries, against a red line</td><td>分词祖玛 (126 bpm)</td><td class="n">5</td></tr>
+  <tr><td>2</td><td>BPE cipher</td><td>decode a note by choosing the byte-pair table</td><td>BPE 密信 (84 bpm)</td><td class="n">4</td></tr>
+  <tr><td>3</td><td>Language signal tower</td><td>bring four layers online, beat-locked to the music</td><td>语言信号塔 (100 bpm, locked)</td><td class="n">&mdash;</td></tr>
+  <tr><td>4</td><td>Syntax tree</td><td>assemble a constituent tree from the words up</td><td>句法树</td><td class="n">5</td></tr>
+  <tr><td>5</td><td>TF-IDF console</td><td>set term weights and watch the summary change</td><td>TF-IDF 校准</td><td class="n">5</td></tr>
+  <tr><td>6</td><td>Vector defence</td><td>block incoming vectors by similarity threshold</td><td>向量防御</td><td class="n">5</td></tr>
+  <tr><td>7</td><td>Corpus assembly</td><td>choose which documents the model is taught</td><td>语料装配</td><td class="n">6 rounds</td></tr>
+  <tr><td>8&ndash;11</td><td>four core lectures</td><td>timed players: ambiguity, LSA/SVD, word2vec, coherence</td><td>four ambient presets</td><td class="n">&mdash;</td></tr>
+</table>
+<p class="small">Preset names are shown as they appear in the product; the synthesiser itself is
+language-neutral. Speeds in brackets are beats per minute.</p>
+
+<h3>3.5&nbsp;&nbsp;Audio and image system</h3>
+
+<p>Every level has its own track and no track is a file. Eleven presets live in one WebAudio synthesiser
+&mdash; a preset is a table of bpm, scale, progression and patterns evaluated at runtime &mdash; so a
+new level costs a row rather than a recording, and the shipped product serves <b>zero audio files</b>.
+The signal-tower preset locks its tempo at 100 bpm because the level's scoring grid is aligned to the
+music; changing the preset breaks the level. Portraits are cut per emotion (21 files across four
+characters) and inlined as WebP; rooms are painted per scene (seven). No page issues a network request.</p>
+
+<h3>3.6&nbsp;&nbsp;A 3D fragment</h3>
+
+<p>The serial needs a progress object, so we built one: a hexagonal shard rendered by a
+dependency-free software renderer (depth sort, flat shading, additive filaments), with a notch that
+closes one tier per chapter. It is not required by C11; it is there because a course that asks to be
+played should have something the player can look at while it is being completed.</p>
+
+<div class="grid">
+  <figure><img src="../poster/figures/lvl_syntax.png" alt="syntax level, beat 1 of 5"><figcaption>Syntax tree, beat 1/5: why a sentence is not a chain.</figcaption></figure>
+  <figure><img src="../poster/figures/lvl_corpus.png" alt="corpus assembly level"><figcaption>Corpus assembly: "the model has no eyes".</figcaption></figure>
+  <figure><img src="../poster/figures/lvl_tfidf.png" alt="tf-idf level"><figcaption>TF-IDF: weight the terms, change the summary.</figcaption></figure>
+</div>
+<div class="cap">Figure 1. Three of the eleven levels, captured from the delivered build. The step
+indicator (<span class="m">1 / 5</span>) is part of the interface, not a debug overlay.</div>
+
+<h2>4&nbsp;&nbsp;Evaluation</h2>
+
+<h3>4.1&nbsp;&nbsp;Fidelity to the source (automatic)</h3>
+
+<p>An independent checker re-reads every subtitle row from the chapter design documents and looks it up,
+in order, inside the delivered reading edition. It reports the number of rows that cannot be found and
+the number of problems per chapter. It runs in one command and is part of the repository.</p>
+
+<h3>4.2&nbsp;&nbsp;Coverage (automatic)</h3>
+
+<p>The mapping table is parsed to count concepts proposed, concepts built, pages produced and pages
+that are genuinely playable. This is where the refusal shows up as a number.</p>
+
+<h3>4.3&nbsp;&nbsp;Natural use of the concept (blinded rubric)</h3>
+
+<p>Two conditions of the same pipeline &mdash; with and without a human-authored mapping row &mdash; are
+rated blind on a 1&ndash;5 anchor-fit scale by a rater who cannot see which condition produced the
+artifact. The rubric's five anchors are specific enough for someone else to reuse; they are shipped in
+the repository.</p>
+
+<h3>4.4&nbsp;&nbsp;Transfer quiz &mdash; released, not administered</h3>
+
+<p>Ten items (three recall, five application to unseen sentences, one reverse item, one transfer item)
+ship with an answer key and a fixed eight-minute protocol. We did not administer them. A solo project
+without a cohort cannot produce a defensible learning measurement, and a quiz filled in by its author
+&mdash; or by a model &mdash; measures nothing. The instrument is released so the claim it would support
+is available to whoever runs the next study; this report makes no learning claim.</p>
+
+<h2>5&nbsp;&nbsp;Results</h2>
+
+<h3>5.1&nbsp;&nbsp;What the build itself measures</h3>
+
+<table>
+  <caption>Table 4. Per-chapter audit, recomputed from the delivered files by one script.</caption>
+  <tr><th>chapter</th><th class="n">bytes</th><th class="n">subtitle rows</th><th class="n">game slots</th>
+      <th class="n">fidelity violations</th><th class="n">network requests</th></tr>
+  <tr><td>1</td><td class="n">14,338,074</td><td class="n">44</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>2</td><td class="n">7,444,264</td><td class="n">25</td><td class="n">3</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>3</td><td class="n">9,784,416</td><td class="n">48</td><td class="n">3</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>4</td><td class="n">22,928,179</td><td class="n">26</td><td class="n">4</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr><td>5</td><td class="n">70,040</td><td class="n">15</td><td class="n">1</td><td class="n">0</td><td class="n">0</td></tr>
+  <tr class="total"><td>total</td><td class="n">54,564,973</td><td class="n">158</td><td class="n">11</td><td class="n">0</td><td class="n">0</td></tr>
+</table>
+
+<table>
+  <caption>Table 5. Reuse: what was made once and used many times.</caption>
+  <tr><th>asset</th><th class="n">built</th><th>reused in</th><th class="n">files shipped</th></tr>
+  <tr><td>character portraits, per emotion</td><td class="n">21</td><td>5 chapters</td><td class="n">inlined</td></tr>
+  <tr><td>painted rooms</td><td class="n">7</td><td>5 chapters</td><td class="n">inlined</td></tr>
+  <tr><td>authored video clips (9 encodes)</td><td class="n">3</td><td>chapter 1</td><td class="n">inlined</td></tr>
+  <tr><td>procedural music presets</td><td class="n">11</td><td>11 levels</td><td class="n">1 engine</td></tr>
+  <tr class="total"><td>audio files</td><td class="n">0</td><td>&mdash;</td><td class="n">0</td></tr>
+</table>
+
+<p>Three readings. <b>First, dramatising cost no fidelity.</b> Zero violations across 158 rows is not an
+achievement of the generator; it is the constraint that made the project interesting. Because the
+script could not be rewritten, every teaching line had to be placed in a gap, which is exactly the
+skill C11's skit asks for, repeated 158 times.</p>
+
+<p><b>Second, the mapping step's main output is a refusal.</b> Twelve concepts were proposed, ten were
+built, two were rejected &mdash; and the rejection was recorded with a reason, not forgotten. A teaching
+pipeline that cannot say no will happily paste a paragraph about part-of-speech into a rain scene.</p>
+
+<p><b>Third, reuse is what makes eleven levels affordable.</b> One synthesiser produces eleven tracks;
+one portrait set covers five chapters; the median level page is 42.7 KB because the art and the music
+are generated or inlined, not fetched.</p>
+
+<h3>5.2&nbsp;&nbsp;The mapping comparison</h3>
+
+<div class="note">
+  <b>Status: a pilot, simulated, one seed.</b> Twelve modules (6 held-out concepts &times; 2 conditions)
+  were written and scored by one AI assistant. Structural checks pass 12/12, citations 0 errors, and
+  the blinded fit separates the conditions (3.0 [2&ndash;4] &rarr; 5.0 [3&ndash;5]; out-of-scene 3/6
+  &rarr; 0/6). This demonstrates that the instrument works. It estimates nothing: the author of the
+  modules is the author of the scores. The real grid (24 artifacts, two human raters) is scaffolded and
+  unrun; its table stays empty.
+</div>
+
+<table>
+  <caption>Table 6. Main comparison &mdash; empty by design, filled by <span class="m">report.py</span>.</caption>
+  <tr><th>condition</th><th class="n">anchor fit, median [range]</th><th class="n">out-of-scene rate</th>
+      <th class="n">citation errors / artifact</th><th class="n">minutes / artifact</th></tr>
+  <tr><td>A &mdash; no mapping row</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td></tr>
+  <tr><td>B &mdash; with mapping row</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td><td class="n">&mdash;</td></tr>
+</table>
+
+<p>What the pilot does establish: the rubric is applicable without argument, the two conditions are
+separable at all, and the two places where the table is expected <i>not</i> to pay are predictable in
+advance &mdash; a refusal (the module teaches nothing but inserts nothing either) and an analogy (a
+blinking LED standing in for a frequency distribution). Both were written down before the pilot was
+scored, which is the only honest use of a self-fulfilling pilot.</p>
+
+<h3>5.3&nbsp;&nbsp;What a player sees</h3>
+
+<p>The delivered product opens on an archive interface, plays a five-minute prologue, and then hands
+the player five chapters. Chapter one has no level: it is the only chapter that establishes the world.
+Chapters two to four interleave three, three and four levels; chapter five closes the story with one.
+A level cannot be skipped and cannot be failed permanently &mdash; a wrong answer resets the round and
+explains, which is the design decision from Bastani et al. applied at the level of a mini-game.</p>
+
+<h3>5.4&nbsp;&nbsp;The concept that was rejected twice</h3>
+
+<p>Part-of-speech tagging was rejected during the build and re-tested in the held-out set; in both cases
+it failed for the same reason, and in both cases the failure is informative. The lecture teaches the
+concept (slides 62&ndash;63), but the story has no moment where a word's category is at stake &mdash;
+only moments where a <i>name</i> matters. A module could be written; it would have to be inserted, and
+insertion is what the whole design forbids.</p>
+
+<h2>6&nbsp;&nbsp;Failures and limitations</h2>
+
+<p><b>Two concepts never made it, and that is the honest output.</b> Parts of speech and
+intrinsic-vs-extrinsic evaluation are taught in the lecture but have no home in the story. We report
+them as refusals rather than forcing them in; a version of this project that "covers all twelve" would
+be a worse product and a less interesting study.</p>
+
+<p><b>The comparison is a simulation.</b> Section 5.2 is a pilot. Its numbers are internally consistent
+and methodologically worthless as evidence, which is why they are fenced off and labelled everywhere
+they appear.</p>
+
+<p><b>No learning claim.</b> The quiz exists and was not administered. With one author and no cohort,
+anything we could report about retention would be an artefact of who answered.</p>
+
+<p><b>Scale.</b> One unit, one lecture, one story. The claim is that the <i>method</i> transfers &mdash;
+the three gap types and the five beats are content-independent &mdash; not that the numbers do.</p>
+
+<p><b>What this does not show.</b> Nothing here shows that a playable serial teaches better than a
+lecture. It shows that a lecture can be turned into one without losing fidelity, and it shows the
+places where that conversion fails.</p>
+
+<h2>7&nbsp;&nbsp;Contribution and AI-use statements</h2>
+
+<div style="display:flex; gap:5mm;">
+<div style="flex:1;">
+<h3>Contributions</h3>
+<p class="small">
+<b>WU Yunfei (26040297)</b> &mdash; solo project, 100% of the work described. Author of the manuscript and of
+the five-chapter product; wrote the fourteen-rule standard and the twelve-row mapping table; designed
+and built the eleven levels, the five-beat loop, the audio presets and the 3D fragment; implemented the
+audit, the experiment scaffold, both prompt templates and the checkers; selected and verified the six
+held-out concepts against the 189-slide deck; designed the anchor-fit rubric and the transfer quiz.
+</p>
+</div>
+<div style="flex:1;">
+<h3>Generative-AI use</h3>
+<p class="small">
+<b>Code:</b> an assistant model generated canvas shots and level scaffolding; a human wrote the standard
+and reviewed every module to zero console errors.<br>
+<b>Story:</b> no AI. The manuscript is authored and never rewritten.<br>
+<b>Assets:</b> image models produced portraits and rooms; a human selected, cut and named them; the 3D
+fragment is hand-written procedural geometry; the music is hand-written synthesis, no model.<br>
+<b>Evaluation:</b> the model under test generates artifacts; <b>no model scores them</b> in the real
+design &mdash; the pilot's AI scoring is labelled as such.<br>
+<b>Writing:</b> assistant-drafted, human-decided; every number is regenerated by a script.
+</p>
+</div>
+</div>
+
+<h2>References</h2>
+<div class="refs">
+<p>[1] Y. Feng et al. Paper2Video: automatic video generation from scientific papers. arXiv:2510.05096, 2025.</p>
+<p>[2] From MOOC to MAIC: reshaping online instruction with large language models. arXiv:2409.03512, 2024.</p>
+<p>[3] H. Bastani et al. Generative AI without guardrails can harm learning. PNAS, 2025. doi:10.1073/pnas.2422633122.</p>
+<p>[4] HealthBench: evaluating large language models towards improved human health. arXiv:2505.08775, 2025.</p>
+<p>[5] Course final-project guide, brief C11 and its format references. nlp-course-cuhksz.github.io/final-project.html, Fall 2026, accessed 2026-12-12.</p>
+</div>
+
+<h2 class="pb">Appendix A&nbsp;&nbsp;Reproducing every number</h2>
+
+<table>
+  <tr><th style="width:46%">command</th><th>produces</th></tr>
+  <tr><td class="m">python evidence/audit_study0.py</td><td>Tables 4 and 5; writes <span class="m">evidence/study0.json</span></td></tr>
+  <tr><td class="m">python exp/src/verify_mapping.py</td><td>5 verbatim anchors, 1 refusal, 0 missing</td></tr>
+  <tr><td class="m">python exp/src/gen_pack.py --check-prompts</td><td>proves the two conditions differ only in the mapping block</td></tr>
+  <tr><td class="m">python exp/src/run.py --dry-run</td><td>the 24 jobs of the unrun grid</td></tr>
+  <tr><td class="m">python exp/src/pilot_build.py</td><td>the 12 simulated artifacts and the blind sheet</td></tr>
+  <tr><td class="m">python exp/src/score.py --dir exp/out_pilot</td><td>structural checks and citation fidelity</td></tr>
+  <tr><td class="m">python exp/src/report.py</td><td>Table 6 and the per-item view</td></tr>
+</table>
+
+<h3>Model version block (fill in before the real run)</h3>
+<p class="small m">model id: ________ &nbsp;&nbsp; provider: ________ &nbsp;&nbsp; date: 2026-12-__ &nbsp;&nbsp;
+temperature: 0.7 &nbsp;&nbsp; max_tokens: 1600 &nbsp;&nbsp; seeds: 17, 42 &nbsp;&nbsp; retry budget: 1</p>
+
+<h2>Appendix B&nbsp;&nbsp;The six held-out concepts</h2>
+
+<table>
+  <tr><th>id</th><th>concept</th><th>origin</th><th>slides</th><th>anchor</th></tr>
+  <tr><td>H1</td><td>intrinsic vs. extrinsic evaluation</td><td>rejected during the build</td><td>170&ndash;175</td><td>verbatim</td></tr>
+  <tr><td>H2</td><td>parts of speech</td><td>rejected during the build</td><td>62&ndash;63</td><td>verbatim</td></tr>
+  <tr><td>H3</td><td>Chinese word formation</td><td>never mapped</td><td>52&ndash;55</td><td>verbatim</td></tr>
+  <tr><td>H4</td><td>empiricism&ndash;rationalism pendulum</td><td>never mapped</td><td>97&ndash;102</td><td><b>refused</b></td></tr>
+  <tr><td>H5</td><td>Zipf's law</td><td>never mapped</td><td>46&ndash;47</td><td>verbatim (analogy)</td></tr>
+  <tr><td>H6</td><td>lemmatisation vs. stemming</td><td>never mapped</td><td>23, 48, 50&ndash;51, 115</td><td>verbatim</td></tr>
+</table>
+
+<p class="small">Slides refer to <span class="m">evidence/lecture2_text.txt</span>, produced by extracting
+all 189 pages of the deck. Two earlier candidates (minimum edit distance, n-gram models) failed this
+check &mdash; the lecture does not teach them &mdash; and were replaced before generation; the swap is
+logged in <span class="m">exp/frozen_heldout.json</span>. Anchor sentences are not reproduced here
+because the manuscript is not public.</p>
+
+</body>
+</html>

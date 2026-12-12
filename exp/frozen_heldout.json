@@ -1,0 +1,84 @@
+{
+  "schema": "frozen-heldout/2",
+  "frozen_on": "2026-12-12T11:34:00+08:00",
+  "revised_on": "2026-12-12T11:55:00+08:00",
+  "source_unit": "Lecture 2 - Linguistics Basics and Word Representation (189 slides)",
+  "verification": "Every item below was checked against the deck text extracted by evidence/lecture2_text.txt; 'slides' are 1-based page numbers in that file.",
+  "rule": "These six items are never used in the shipped build (neither in the 12-row mapping table nor in the generation standard's covered list). The revision below swaps two items that the deck does not actually teach; no item was changed after any generation, because no real generation has run yet.",
+  "revision_log": [
+    {
+      "item": "H3",
+      "before": "Minimum edit distance",
+      "after": "Chinese word formation (disyllabic / trisyllabic compounds)",
+      "reason": "The deck has no 'edit distance', 'Levenshtein' or 'alignment' anywhere in 189 slides; page 113's only 'distance' is a vector-space metric."
+    },
+    {
+      "item": "H4",
+      "before": "N-gram language models and smoothing",
+      "after": "The empiricism-rationalism pendulum: why explicit linguistic rules gave way to end-to-end learning",
+      "reason": "The deck mentions 'language model' only as a pre-training objective (slides 59, 92-96, 108); there is no n-gram counting and no smoothing. The pendulum is taught explicitly on slides 97-102."
+    }
+  ],
+  "items": [
+    {
+      "id": "H1",
+      "title_en": "Intrinsic vs. extrinsic evaluation",
+      "title_zh": "内在评估 vs 外在评估",
+      "origin": "card `eval` - deliberately rejected during the original build",
+      "pdf_verified": true,
+      "slides": [170, 171, 172, 173, 174, 175],
+      "section": "Evaluating word embeddings",
+      "evidence": "Slide 170 is titled 'Extrinsic evaluation' and pairs it with 'Intrinsic Evaluation'; 171 works an extrinsic example, 172 uses WordSim-353 with Spearman rank correlation, 174-175 do word analogy."
+    },
+    {
+      "id": "H2",
+      "title_en": "Parts of speech",
+      "title_zh": "词性",
+      "origin": "card `briefPOS` - deliberately rejected during the original build",
+      "pdf_verified": true,
+      "slides": [62, 63],
+      "section": "Linguistic structure in NLP / sentence",
+      "evidence": "Slide 62: '\"Parts of speech\" are categories of words based on their function within a sentence.' The deck teaches the categories but never uses the word 'tagging' - which is itself useful: the term in the lecture is parts of speech, not POS tagging."
+    },
+    {
+      "id": "H3",
+      "title_en": "Chinese word formation: disyllabic and polysyllabic compounds",
+      "title_zh": "汉语构词：双音节与多音节复合词",
+      "origin": "lecture body, never mapped in the original 12 cards",
+      "pdf_verified": true,
+      "slides": [52, 53, 54, 55],
+      "section": "Word: Chinese words",
+      "evidence": "Slide 54 gives the examples 小人 / 热心 / 报告 / 声音 (disyllabic) and 口香糖 / 大学生 / 吹牛皮 (trisyllabic); slide 55 adds the limits of morphological marking in Chinese."
+    },
+    {
+      "id": "H4",
+      "title_en": "The empiricism-rationalism pendulum: why explicit rules gave way to end-to-end learning",
+      "title_zh": "经验主义与理性主义的钟摆：为什么显式规则让位于端到端",
+      "origin": "lecture body, explicitly reserved by the build (generation standard section 8), never mapped",
+      "pdf_verified": true,
+      "slides": [97, 98, 100, 101, 102],
+      "section": "Linguistic structure for today's NLP",
+      "evidence": "Slide 97 'The Future Convergence of Linguistics and Deep Learning'; 98 'The Pendulum Between Empiricism and Rationalism'; 100 'The Empirical Era'; 101-102 ask whether structure will return. Deliberately left as the refusal case - see mapping_rows.json."
+    },
+    {
+      "id": "H5",
+      "title_en": "Zipf's law and the long tail",
+      "title_zh": "Zipf 定律与长尾",
+      "origin": "lecture body, never mapped",
+      "pdf_verified": true,
+      "slides": [46, 47],
+      "section": "Word: how many different words",
+      "evidence": "Slide 46 is titled \"Zipf's law: the long tail\" and states the two facts: few events with high frequency, many with very low frequency."
+    },
+    {
+      "id": "H6",
+      "title_en": "Lemmatisation vs. stemming",
+      "title_zh": "词形还原 vs 词干提取",
+      "origin": "lecture body, never mapped",
+      "pdf_verified": true,
+      "slides": [23, 48, 50, 51, 115],
+      "section": "Word: morphemes and word mapping",
+      "evidence": "Slide 23 lists 'Morphemes, Lemmatization, Tokenization' in the plan; 48 is 'Word Mapping'; 50 states that the analyser output 'is often a lemma (\"book\") plus morphological information (\"N pl\")'; 51 separates stems from affixes; 115 lists 'Stemming' under dimensionality reduction."
+    }
+  ]
+}

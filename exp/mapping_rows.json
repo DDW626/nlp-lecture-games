@@ -1,0 +1,42 @@
+{
+  "schema": "mapping-rows/2",
+  "note": "Condition B inputs. Every anchor_sentence is copied character-for-character from the manuscript and is machine-checked by src/verify_mapping.py. Rows whose anchor_sentence is \"NONE\" are deliberate refusals: the author could not find a phenomenon in the manuscript that supports the knowledge point.",
+  "rows": {
+    "H1": {
+      "anchor_sentence": "总部不读对照组。总部只读结论。",
+      "artifact_form": "lecture-only (about 90 seconds, two opposite dials on screen)",
+      "teaching_exit": "同一个模型，自己算得准，不等于它有用。",
+      "author_note": "The scene is literally about what a headquarters chooses to read. Intrinsic score = the number on the slide; extrinsic score = whether the decision it supports is right."
+    },
+    "H2": {
+      "anchor_sentence": "他听见“韩敬”这个名字的时候，不明白那意味着什么，只看见林深站在原地，肩膀垮了一下。",
+      "artifact_form": "playable (tag every word in the sentence, one wrong tag blocks progress)",
+      "teaching_exit": "先认出这是个名字，它才可能读懂这句话。",
+      "author_note": "A proper noun is the cheapest possible parts-of-speech decision and the story hangs a beat on it."
+    },
+    "H3": {
+      "anchor_sentence": "周执签下第一份搬迁令的时候，心里又在想什么？",
+      "artifact_form": "playable (split 搬 / 迁 / 令 into morphemes, then rebuild the compound)",
+      "teaching_exit": "三个字不是一个词的三块拼图，是三个语素拼出来的一个词。",
+      "author_note": "搬迁令 is a trisyllabic compound sitting in a sentence that is already about a decision - the learner can dissect the word without leaving the scene."
+    },
+    "H4": {
+      "anchor_sentence": "NONE",
+      "artifact_form": "NONE",
+      "teaching_exit": "NONE",
+      "author_note": "Refused. The manuscript is a story about a decision, not about research methodology; it contains no scene where rules give way to data. This is a deliberate control for the refusal path and the same outcome the shipped table produced twice."
+    },
+    "H5": {
+      "anchor_sentence": "频率很稳，像呼吸。",
+      "artifact_form": "lecture-only (rank a word list, see the long tail)",
+      "teaching_exit": "出现得越多，不一定越重要。",
+      "author_note": "The only frequency image in the book is a blinking LED; it is an analogy, not a phenomenon, so the fit is expected to score low. Recorded as-is."
+    },
+    "H6": {
+      "anchor_sentence": "可在这个雨夜里，亲手签下名字的是林深，逼着他签字的是周执。",
+      "artifact_form": "playable (fold three surface forms onto one stem)",
+      "teaching_exit": "签、签字、签下，是同一个词的三件衣服。",
+      "author_note": "Three surface forms of one lemma already sit in a single sentence."
+    }
+  }
+}
