@@ -49,7 +49,7 @@ exp/
   src/                  beats, gen_pack, run, score, blind, report, verify_mapping, pilot_build
   pilot/                PILOT ONLY: 12 artifacts written and scored by one AI assistant
   quiz/quiz.md          the 10-item transfer quiz - released, never administered
-poster/         poster.pdf (A0) and its figures
+poster/         poster_template.pdf (A2, course template) + .pptx, poster.pdf (A0) and its figures
 report/         report.pdf (A4) and its sources
 docs/           generation standard (14 rules) and the AI-use statement
 data/           anchor_table.csv - the 12-row table, with the two refusals marked
